@@ -38,4 +38,9 @@ public class ProductController {
         productService.deleteProduct(id);
     }
 
+    @GetMapping("/category/{category}")
+    public List<Product> getProductsByCategory(@PathVariable String category){
+        return  productService.getProductsByCategory(category);
+    }
+
 }
