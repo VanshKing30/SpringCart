@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.SpringCart.dtos.CreateProductRequestDto;
@@ -38,9 +39,10 @@ public class ProductController {
         productService.deleteProduct(id);
     }
 
-    @GetMapping("/category/{category}")
-    public List<Product> getProductsByCategory(@PathVariable String category){
+    @GetMapping("/search")
+    public List<Product> getProductsByCategory(@RequestParam("categoryName") String category){
         return  productService.getProductsByCategory(category);
     }
 
 }
+ 
