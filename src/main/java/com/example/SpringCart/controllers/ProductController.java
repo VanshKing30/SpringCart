@@ -44,5 +44,10 @@ public class ProductController {
         return  productService.getProductsByCategory(category);
     }
 
+    @GetMapping("/categories")
+    public List<String> getAllCategories(){
+        return productService.getAllCategories();
+    }
+
 }
  
