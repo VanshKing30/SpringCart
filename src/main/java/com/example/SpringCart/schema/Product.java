@@ -2,11 +2,15 @@ package com.example.SpringCart.schema;
 
 import java.math.BigDecimal;
 
+import org.hibernate.annotations.ManyToAny;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,7 +35,9 @@ public class Product  extends  BaseEntity{
 
     private String image;
 
-    private String category;
+    @ManyToOne
+    @JoinColumn(name = "category_id" , nullable = false)
+    private Category category;
 
     private String rating; 
 

@@ -33,7 +33,7 @@ public class ProductService {
         .description(requestDto.getDescription())
         .image(requestDto.getImage())
         .price(requestDto.getPrice())
-        .category(requestDto.getCategory())
+        // .category(requestDto.getCategory())
         .rating(requestDto.getRating())
         .build();
 
