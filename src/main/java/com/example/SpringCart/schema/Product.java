@@ -19,10 +19,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name="products")
-public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Product  extends  BaseEntity{
 
     @Column(nullable = false)
     private String title;
@@ -36,6 +33,6 @@ public class Product {
 
     private String category;
 
-    private String rating;
+    private String rating; 
 
 }
