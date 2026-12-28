@@ -1,0 +1,42 @@
+package com.example.SpringCart.services;
+
+import java.util.List;
+
+
+import org.springframework.stereotype.Service;
+
+import com.example.SpringCart.dtos.CreateCategoryRequestDto;
+import com.example.SpringCart.repositories.CategoryRepository;
+import com.example.SpringCart.schema.Category;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CategoryService {
+    
+    private final CategoryRepository categoryRepository;
+
+    public Category createCategory(CreateCategoryRequestDto requestDto){
+
+        Category newCategory = Category.builder()
+        .name(requestDto.getName())
+        .build();
+
+        return categoryRepository.save(newCategory);
+    }
+
+    public List<Category> getAllCategories(){
+        return categoryRepository.findAll();
+    }
+
+    public Category getCategoryById(Long id){
+        return categoryRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Category not found with  " + id));
+    }
+
+    public void deleteCategory(Long id){
+        categoryRepository.deleteById(id);
+    }
+
+}

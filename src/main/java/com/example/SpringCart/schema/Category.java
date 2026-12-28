@@ -18,8 +18,5 @@ import lombok.NoArgsConstructor;
 @Table(name = "categories")
 public class Category extends  BaseEntity{
     
-
-
-
     private String name;
 }
