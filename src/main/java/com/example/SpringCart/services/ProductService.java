@@ -1,10 +1,13 @@
 package com.example.SpringCart.services;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
 import com.example.SpringCart.dtos.CreateProductRequestDto;
+import com.example.SpringCart.dtos.GetProductResponseDto;
 import com.example.SpringCart.repositories.ProductRepository;
 import com.example.SpringCart.schema.Category;
 import com.example.SpringCart.schema.Product;
@@ -18,8 +21,35 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
 
-    public List<Product> getAllProducts(){
-        return productRepository.findAll();
+    public List<GetProductResponseDto> getAllProducts(){
+        List<Product> products = productRepository.findAll();
+
+        // List<GetProductResponseDto> responseDtos = new ArrayList<>();
+        // for(Product product : products){
+        //     GetProductResponseDto responseDto = GetProductResponseDto.builder()
+        //     .id(product.getId())
+        //     .title(product.getTitle())
+        //     .description(product.getDescription())
+        //     .price(product.getPrice())
+        //     .image(product.getImage())
+        //     .rating(product.getRating())
+        //     .build();
+        // responseDtos.add(responseDto);
+        // }
+
+        // return responseDtos;
+
+        return products.stream()
+            .map(product -> GetProductResponseDto.builder()
+                    .id(product.getId())
+                    .title(product.getTitle())
+                    .description(product.getDescription())
+                    .price(product.getPrice())
+                    .image(product.getImage())
+                    .rating(product.getRating())
+                    .build())
+            .collect(Collectors.toList());
+
     }
 
     public Product getProductById(Long id){

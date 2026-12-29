@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.SpringCart.dtos.CreateProductRequestDto;
+import com.example.SpringCart.dtos.GetProductResponseDto;
 import com.example.SpringCart.schema.Product;
 import com.example.SpringCart.services.ProductService;
 
@@ -25,7 +26,7 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public List<Product> getAllProducts(){
+    public List<GetProductResponseDto> getAllProducts(){
         return productService.getAllProducts();
     }
 
