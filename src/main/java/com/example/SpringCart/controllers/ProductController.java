@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.SpringCart.dtos.CreateProductRequestDto;
 import com.example.SpringCart.dtos.GetProductResponseDto;
+import com.example.SpringCart.dtos.GetProductWithDetailsResponseDto;
 import com.example.SpringCart.schema.Product;
 import com.example.SpringCart.services.ProductService;
 
@@ -30,6 +31,16 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
+    @GetMapping("/{id}")
+    public GetProductResponseDto getProductById(@PathVariable("id") Long id){
+        return productService.getProductById(id);
+    }
+    @GetMapping("/{id}/details")
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(@PathVariable("id") Long id){
+        return productService.getProductWithDetailsById(id);
+    }
+
+        //video = 1.48
     @PostMapping
     public Product createProduct(@RequestBody CreateProductRequestDto requestDto){
             return productService.createProduct(requestDto);
@@ -49,6 +60,8 @@ public class ProductController {
     public List<String> getAllCategories(){
         return productService.getAllCategories();
     }
+
+  
 
 }
  

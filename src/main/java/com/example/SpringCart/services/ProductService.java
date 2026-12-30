@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.SpringCart.dtos.CreateProductRequestDto;
 import com.example.SpringCart.dtos.GetProductResponseDto;
+import com.example.SpringCart.dtos.GetProductWithDetailsResponseDto;
 import com.example.SpringCart.repositories.ProductRepository;
 import com.example.SpringCart.schema.Category;
 import com.example.SpringCart.schema.Product;
@@ -52,8 +53,16 @@ public class ProductService {
 
     }
 
-    public Product getProductById(Long id){
+    public GetProductResponseDto getProductById(Long id){
         return productRepository.findById(id)
+        .map(product -> GetProductResponseDto.builder()
+        .id(product.getId())
+        .title(product.getTitle())
+        .description(product.getDescription())
+        .price(product.getPrice())
+        .image(product.getImage())
+        .rating(product.getRating())
+        .build())
         .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
     }
 
@@ -71,6 +80,20 @@ public class ProductService {
         .build();
 
     return productRepository.save(newProduct);  // this will save the product to database ; 
+    }
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(Long id){
+        Product product = productRepository.findProductWithDetailsById(id).get(0);
+
+        return GetProductWithDetailsResponseDto.builder()
+        .id(product.getId())
+        .title(product.getTitle())
+        .description(product.getDescription())
+        .price(product.getPrice())
+        .category(product.getCategory().getName())
+        .image(product.getImage())
+        .rating(product.getRating())
+        .build();
+        
     }
 
     public void deleteProduct(Long id){
