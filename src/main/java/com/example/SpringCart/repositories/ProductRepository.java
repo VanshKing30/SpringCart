@@ -19,9 +19,7 @@ public interface ProductRepository extends JpaRepository<Product, Long>{
         List<String> findAllCategories();
 
 
-        @Query(
-                nativeQuery = true , value = "SELECT OIN categories c on p.category_id = c.id where p.id = :id"
-        )
+        @Query("SELECT p FROM Product p JOIN FETCH p.category WHERE p.id = :id")
         List<Product> findProductWithDetailsById(@Param("id") Long id);
     
 }
